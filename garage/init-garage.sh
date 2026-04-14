@@ -47,6 +47,9 @@ if [ -z "$CURRENT_VERSION" ] || [ "$CURRENT_VERSION" = "0" ]; then
     # 4. Koppla ihop dem
     garage bucket allow my-bucket --key "$KEY_ID" --read --write --owner || true
 
+    # 5. Gör bucketen publik via webbservern
+    # garage bucket website --allow my-bucket || true
+
     echo "✅ Förstagångskonfiguration slutförd!"
 else
     echo "✅ Garage är redan konfigurerat (Version: $CURRENT_VERSION). Hoppar över initiering."

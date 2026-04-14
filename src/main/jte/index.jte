@@ -54,7 +54,7 @@
     <p>Welcome to S3 demonstration.</p>
     <div class="nav">
         <a href="/login" class="button">Login</a>
-        <a href="/signup" class="button">Sign Up</a>
+        <%--        <a href="/signup" class="button">Sign Up</a>--%>
     </div>
 @endif
 

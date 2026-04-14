@@ -43,7 +43,7 @@ public class HomeController {
 
     @GetMapping("/profile")
     @ResponseBody
-    public Map<String, Object> getProfile(@RegisteredOAuth2AuthorizedClient("google") OAuth2AuthorizedClient client) {
+    public Map<String, Object> getProfile(@RegisteredOAuth2AuthorizedClient("github") OAuth2AuthorizedClient client) {
         // 1. Get the URL from the registration
         String userInfoUri = client.getClientRegistration()
                 .getProviderDetails()

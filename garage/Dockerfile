@@ -1,5 +1,5 @@
 # Vi lånar bara binärfilen från garage-imagen
-FROM dxflrs/garage:v2.2.0 AS garage-bin
+FROM dxflrs/garage:v2.5.0 AS garage-bin
 
 # Vi använder alpine som bas för att faktiskt kunna köra ett skript
 FROM alpine:latest

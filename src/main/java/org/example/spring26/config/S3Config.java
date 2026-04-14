@@ -18,6 +18,9 @@ public class S3Config {
     @Value("${s3.endpoint}")
     private String endpoint;
 
+    @Value("${s3.publicendpoint}")
+    private String publicEndpoint;
+
     @Value("${s3.region}")
     private String region;
 
@@ -43,7 +46,7 @@ public class S3Config {
     @Bean
     public S3Presigner s3Presigner() {
         return S3Presigner.builder()
-                .endpointOverride(URI.create(endpoint))
+                .endpointOverride(URI.create(publicEndpoint))
                 .region(Region.of(region))
                 .credentialsProvider(StaticCredentialsProvider.create(
                         AwsBasicCredentials.create(accessKey, secretKey)))
