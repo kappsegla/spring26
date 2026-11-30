@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Events</title>
+</head>
+<body>
+<h1>Events</h1>
+
+<h2>Skapa event</h2>
+<form th:action="@{/events}" th:object="${eventForm}" method="post">
+    <p>
+        <label for="name">Namn</label>
+        <input id="name" type="text" th:field="*{name}" required maxlength="255">
+        <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+    </p>
+    <p>
+        <label for="latitude">Latitud</label>
+        <input id="latitude" type="number" step="any" min="-90" max="90" th:field="*{latitude}" required>
+        <span th:if="${#fields.hasErrors('latitude')}" th:errors="*{latitude}"></span>
+    </p>
+    <p>
+        <label for="longitude">Longitud</label>
+        <input id="longitude" type="number" step="any" min="-180" max="180" th:field="*{longitude}" required>
+        <span th:if="${#fields.hasErrors('longitude')}" th:errors="*{longitude}"></span>
+    </p>
+    <button type="submit">Spara event</button>
+</form>
+
+<h2>Sparade events</h2>
+<p th:if="${#lists.isEmpty(events)}">Inga events ännu.</p>
+<table th:unless="${#lists.isEmpty(events)}">
+    <thead>
+    <tr>
+        <th>Namn</th>
+        <th>Latitud</th>
+        <th>Longitud</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="event : ${events}">
+        <td th:text="${event.name}"></td>
+        <td th:text="${event.latitude}"></td>
+        <td th:text="${event.longitude}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<p>JSON API: <a th:href="@{/api/events}">/api/events</a></p>
+</body>
+</html>
