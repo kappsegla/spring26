@@ -7,6 +7,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class EventPageController {
@@ -18,8 +19,9 @@ public class EventPageController {
     }
 
     @GetMapping("/")
-    public String home(Model model) {
-        model.addAttribute("events", eventService.findAll());
+    public String home(@RequestParam(required = false) Long referenceId, Model model) {
+        model.addAttribute("events", eventService.findAllForPage(referenceId));
+        model.addAttribute("referenceId", referenceId);
         model.addAttribute("eventForm", new EventRequest(null, null, null));
         return "events";
     }
@@ -28,7 +30,8 @@ public class EventPageController {
     public String create(@Valid @ModelAttribute("eventForm") EventRequest request,
                          BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
-            model.addAttribute("events", eventService.findAll());
+            model.addAttribute("events", eventService.findAllForPage(null));
+            model.addAttribute("referenceId", null);
             return "events";
         }
 

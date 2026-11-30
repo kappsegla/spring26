@@ -27,6 +27,14 @@ public class EventService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
+    public List<EventPageResponse> findAllForPage(Long referenceId) {
+        return eventRepository.findAllWithDistanceTo(referenceId).stream()
+                .map(event -> new EventPageResponse(event.getId(), event.getName(),
+                        event.getLatitude(), event.getLongitude(), event.getDistanceInMeters()))
+                .toList();
+    }
+
     @Transactional
     public void create(EventRequest request) {
         Event event = new Event();

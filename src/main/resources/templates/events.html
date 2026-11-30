@@ -29,6 +29,17 @@
 </form>
 
 <h2>Sparade events</h2>
+<form th:action="@{/}" method="get">
+    <label for="referenceId">Beräkna avstånd från</label>
+    <select id="referenceId" name="referenceId">
+        <option value="">Välj en punkt</option>
+        <option th:each="event : ${events}"
+                th:value="${event.id}"
+                th:text="${event.name}"
+                th:selected="${event.id == referenceId}"></option>
+    </select>
+    <button type="submit">Visa avstånd</button>
+</form>
 <p th:if="${#lists.isEmpty(events)}">Inga events ännu.</p>
 <table th:unless="${#lists.isEmpty(events)}">
     <thead>
@@ -36,6 +47,7 @@
         <th>Namn</th>
         <th>Latitud</th>
         <th>Longitud</th>
+        <th>Avstånd från vald punkt</th>
     </tr>
     </thead>
     <tbody>
@@ -43,6 +55,7 @@
         <td th:text="${event.name}"></td>
         <td th:text="${event.latitude}"></td>
         <td th:text="${event.longitude}"></td>
+        <td th:text="${event.distanceInMeters == null ? '-' : #numbers.formatDecimal(event.distanceInMeters / 1000, 1, 2) + ' km'}"></td>
     </tr>
     </tbody>
 </table>
