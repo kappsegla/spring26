@@ -38,10 +38,10 @@ public class EventService {
     private EventResponse toResponse(Event event) {
         Point<G2D> location = event.getLocation();
         if (location == null) {
-            return new EventResponse(event.getId(), event.getName(), null, null);
+            return new EventResponse(event.getId(), event.getName(), null);
         }
 
         return new EventResponse(event.getId(), event.getName(),
-                location.getPosition().getLat(), location.getPosition().getLon());
+                location);
     }
 }
