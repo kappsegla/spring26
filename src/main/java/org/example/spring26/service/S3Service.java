@@ -24,6 +24,8 @@ public class S3Service {
     private final S3Presigner s3Presigner;
     @Value("${s3.bucket-name}")
     private String bucketName;
+    @Value("${s3.cors-origin}")
+    private String corsOrigin;
 
     public S3Service(S3Client s3Client, S3Presigner s3Presigner) {
         this.s3Client = s3Client;
@@ -37,7 +39,7 @@ public class S3Service {
                     .bucket(bucketName)
                     .corsConfiguration(conf -> conf
                             .corsRules(CORSRule.builder()
-                                    .allowedOrigins("*")
+                                    .allowedOrigins(corsOrigin)
                                     .allowedMethods("GET", "PUT", "POST", "DELETE", "HEAD")
                                     .allowedHeaders("*")
                                     .build())
