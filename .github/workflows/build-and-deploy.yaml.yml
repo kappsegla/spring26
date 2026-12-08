@@ -40,10 +40,10 @@ jobs:
         run: |
           kubectl --server="${{ secrets.K8S_SERVER }}" \
             --token="${{ secrets.K8S_TOKEN }}" \
-            --namespace=quiz25 \
-            set image deployment/quiz25-app quiz25="$IMAGE"
+            --namespace=students \
+            set image deployment/spring26 app="$IMAGE"
           
           kubectl --server="${{ secrets.K8S_SERVER }}" \
             --token="${{ secrets.K8S_TOKEN }}" \
-            --namespace=quiz25 \
-            rollout status deployment/quiz25-app --timeout=3m
+            --namespace=students \
+            rollout status deployment/spring26 --timeout=3m
