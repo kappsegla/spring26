@@ -36,7 +36,8 @@ jobs:
         run: docker push "${IMAGE_NAME}:${TAG}"
       - name: Deploy to Kubernetes
         env:
-          IMAGE: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+          IMAGE: ${IMAGE_NAME}:${TAG}
+          #IMAGE: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
         run: |
           kubectl --server="${{ secrets.K8S_SERVER }}" \
             --token="${{ secrets.K8S_TOKEN }}" \
