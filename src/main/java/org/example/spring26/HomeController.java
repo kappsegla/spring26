@@ -1,5 +1,6 @@
 package org.example.spring26;
 
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.client.OAuth2AuthorizedClient;
 import org.springframework.security.oauth2.client.annotation.RegisteredOAuth2AuthorizedClient;
@@ -54,12 +55,12 @@ public class HomeController {
         RestClient restClient = RestClient.create();
 
         // 3. Make the call using the modern fluent API
+        assert userInfoUri != null;
         return restClient.get()
                 .uri(userInfoUri)
                 .header("Authorization", "Bearer " + client.getAccessToken().getTokenValue())
                 .retrieve()
-                .body(Map.class); // No need for .block() like WebClient!
+                .body(new ParameterizedTypeReference<>() {
+                }); // No need for .block() like WebClient!
     }
-
-
 }
