@@ -24,8 +24,8 @@ jobs:
       - name: Compute image tag from commit hash
         run: echo "TAG=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
       - name: Build image with Spring Boot
-        run: >
-          mvn -B spring-boot:build-image 
+        run: |
+          mvn -B spring-boot:build-image \
           -D"spring-boot.build-image.imageName=${IMAGE_NAME}:${TAG}"
       - name: Log in to Docker Hub
         uses: docker/login-action@v4
@@ -34,3 +34,16 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Push image
         run: docker push "${IMAGE_NAME}:${TAG}"
+      - name: Deploy to Kubernetes
+        env:
+          IMAGE: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+        run: |
+          kubectl --server="${{ secrets.K8S_SERVER }}" \
+            --token="${{ secrets.K8S_TOKEN }}" \
+            --namespace=quiz25 \
+            set image deployment/quiz25-app quiz25="$IMAGE"
+          
+          kubectl --server="${{ secrets.K8S_SERVER }}" \
+            --token="${{ secrets.K8S_TOKEN }}" \
+            --namespace=quiz25 \
+            rollout status deployment/quiz25-app --timeout=3m
