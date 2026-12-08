@@ -36,13 +36,12 @@ jobs:
         run: docker push "${IMAGE_NAME}:${TAG}"
       - name: Deploy to Kubernetes
         env:
-          IMAGE: ${IMAGE_NAME}:${TAG}
           #IMAGE: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
         run: |
           kubectl --server="${{ secrets.K8S_SERVER }}" \
             --token="${{ secrets.K8S_TOKEN }}" \
             --namespace=students \
-            set image deployment/spring26 app="$IMAGE"
+            set image deployment/spring26 app="${IMAGE_NAME}:${TAG}"
           
           kubectl --server="${{ secrets.K8S_SERVER }}" \
             --token="${{ secrets.K8S_TOKEN }}" \
